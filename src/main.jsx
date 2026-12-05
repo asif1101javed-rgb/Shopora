@@ -1,0 +1,10 @@
+import React from "react";
+import ReactDOM from "react-dom/client";
+import {BrowserRouter} from "react-router-dom";
+import {CssBaseline,ThemeProvider,createTheme} from "@mui/material";
+import App from "./App";
+import {StoreProvider} from "./context/StoreContext";
+import {AuthProvider} from "./context/AuthContext";
+import "./styles.css";
+const theme=createTheme({palette:{primary:{main:"#263c32"},secondary:{main:"#bd7954"},background:{default:"#faf9f6"}},typography:{fontFamily:'"DM Sans",sans-serif',h1:{fontFamily:'"Playfair Display",serif'},h2:{fontFamily:'"Playfair Display",serif'},h3:{fontFamily:'"Playfair Display",serif'},h4:{fontFamily:'"Playfair Display",serif'}},shape:{borderRadius:10},components:{MuiButton:{styleOverrides:{root:{textTransform:"none",fontWeight:600,boxShadow:"none",padding:"10px 18px"}}}}});
+ReactDOM.createRoot(document.getElementById("root")).render(<React.StrictMode><BrowserRouter><ThemeProvider theme={theme}><CssBaseline/><AuthProvider><StoreProvider><App/></StoreProvider></AuthProvider></ThemeProvider></BrowserRouter></React.StrictMode>);
